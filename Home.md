@@ -8,7 +8,7 @@ The system uses a **Slave/Master** architecture:
 * **Slave** store data and points to the master
 * **Neighbors** define graph connections
 
->Only **one master** exist per network.
+>Only **one master** exist per network.<br>
 >Cyclical connection can occur.<br>
 >Nodes with invalid state isn't check automatilly by the operations.
 ---
