@@ -24,7 +24,7 @@ graph TD
     A* --- B
     A* --- C
     C --- D
-    C --- E
+    C --- E --- A*
 ```
 
 Rules:
