@@ -35,9 +35,11 @@ Rules:
 
 ---
 
-# Networks operations
+# Nodes operations
+Nodes can do different operations to shape a network, the avaliable operations are connect, disconnect, disconnectAll and setMaster
 
-## Connection
+### Connection
+Definition: Connects two **different** nodes together, can merge 2 networks naturally, or connect a network on it self.
 
 ```mermaid
 %%{init: {'flowchart': {'nodeSpacing': 12, 'rankSpacing': 40}} }%%
@@ -54,24 +56,25 @@ graph LR
 ```
 
 >[!NOTE]
->The **connect** operation can merge 2 networks naturally when needed.<br>
 >C.connect(A) or C.connect(B) will produce a different network, which **C** will be the master.<br>
 >The master is dirted after the operation.
 
 ---
 
-## Desconnection
+### Disconnection
+>**Internal connection** Is the term used to connection that create internal loops in the network.
+
+Definition: disconnect two **different** nodes, can split a network naturally, or break internal connection.
 
 >[!warning]
 >Not implemented!
 
 ```mermaid
-%%{init: {'flowchart': {'nodeSpacing': 12, 'rankSpacing': 40}} }%%
 graph LR
     A* --- B --- C --- D
     C --- E
 ```
-A.desconnect(C) **or** B.desconnect(C)
+A.disconnect(C) **or** B.disconnect(C)
 
 ```mermaid
 graph LR
@@ -81,7 +84,7 @@ graph LR
     class E,C*,D n2
 ```
 
-C.desconnect(A) **or** D.desconnect(A) **or** E.desconnect(A)
+C.disconnect(A) **or** D.disconnect(A) **or** E.disconnect(A)
 
 ```mermaid
 graph LR
@@ -92,6 +95,51 @@ graph LR
 ```
 
 >[!NOTE]
->The **desconnect** operation can split networks naturally when needed.<br>
-> A.desconnect(C) **and** C.desconnect(A) will produce a different network.<br>
+>The **disconnect** operation can split networks naturally when needed.<br>
+> A.disconnect(C) **and** C.disconnect(A) will produce a different network.<br>
 >The master is dirted after the operation.
+
+---
+
+### DisconnectAll
+Definition: Remove a node from the actual network that they are, can split network naturally.
+
+```mermaid
+graph LR
+    A* --- B --- C --- D
+    C --- E
+```
+C.disconnectAll()
+
+```mermaid
+graph LR
+    A* --- B ~~~ C ~~~ D ~~~ E
+    style C fill:#ffe0b2,stroke:#e65100
+    style D fill:#ffd6d6,stroke:#ff4d4d
+    style E fill:#ccffcc,stroke:#00aa00
+```
+
+>[!NOTE]
+>The master is dirted after the operation.
+
+---
+
+### setMaster
+Definition: Sets a node as the master of the network.
+
+```mermaid
+graph LR
+    A* --- B --- C --- D
+    C --- E
+```
+C.setMaster()
+
+```mermaid
+graph LR
+    A --- B --- C* --- D
+    C* --- E
+```
+
+>[!note]
+>This operation don't change how the graph connects, but is important in game process like chunk unloading.
+>**Don't** dirt the MasterLogic.
