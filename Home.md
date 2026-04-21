@@ -1,1 +1,1 @@
-#Welcome to **ambercraft** wiki
+Welcome to **ambercraft** wiki
