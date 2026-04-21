@@ -1,4 +1,4 @@
-# NetworkModule
+# Definition
 
 `NetworkModule` is a graph-based connectivity system used to automatically form, merge, and split networks of modules. Each `NetworkModule` is a **node** in an undirected graph.
 
