@@ -141,5 +141,5 @@ graph LR
 ```
 
 >[!note]
->This operation don't change how the graph connects, but is important in game process like chunk unloading.
+>This operation don't change how the graph connects, but is important in game process like chunk unloading.<br>
 >**Don't** dirt the MasterLogic.
