@@ -13,9 +13,9 @@ The system uses a **Slave/Master** architecture:
 >Nodes with invalid state isn't check automatilly by the operations.
 ---
 
-# Slave and Master graph architecture
+# Graph architecture
 
-Each network module it-self is a node:
+Each network module it-self is a node, and follow a [Master/Slave architecture](https://en.wikipedia.org/wiki/Master%E2%80%93slave_(technology)).
 
 >[!note]
 >**A*** is a notation for the master of the network.
