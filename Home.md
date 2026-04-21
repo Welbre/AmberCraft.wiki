@@ -9,7 +9,7 @@ The system uses a **Slave/Master** architecture:
 * **Neighbors** define graph connections
 
 >Only **one master** exist per network.<br>
->Cyclical connection can occur.
+>Cyclical connection can occur.<br>
 >Nodes with invalid state isn't check automatilly by the operations.
 ---
 
