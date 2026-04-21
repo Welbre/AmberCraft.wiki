@@ -57,7 +57,7 @@ graph LR
 ```
 
 >[!NOTE]
->C.connect(A) or C.connect(B) will produce a different network, which **C** will be the master.<br>
+>C.connect(A) isn't the same as A.connect(C)"showed above", C.connect(A) will produce a network where **C** is the master.<br>
 >The master is dirted after the operation.
 
 ---
@@ -96,7 +96,6 @@ graph LR
 ```
 
 >[!NOTE]
->The **disconnect** operation can split networks naturally when needed.<br>
 > A.disconnect(C) **and** C.disconnect(A) will produce a different network.<br>
 >The master is dirted after the operation.
 
